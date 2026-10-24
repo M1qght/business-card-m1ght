@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Уютная пиксельная игра: семь дней заботы о растении. Следи за водой, теплом и светом, чтобы вырастить цветок.">
+    <meta name="theme-color" content="#19162c">
+    <title>Полив растения · M1ght</title>
+    <link rel="icon" href="../../images/avatar.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="style.css">
+    <script src="../../js/theme.js" defer></script>
+    <script src="game.js" defer></script>
+</head>
+<body>
+    <main class="garden">
+        <header class="page-header">
+            <a href="../../index.html">← К визитке</a>
+            <span>02 / COZY SIM</span>
+            <button class="theme-button" id="theme-button" type="button" aria-pressed="false">Палитра: ночь</button>
+        </header>
+
+        <h1>Полив растения</h1>
+        <p class="description">Маленький дом. Семь дней. Немного заботы.</p>
+        <noscript><p class="no-script">Для игры включи JavaScript в браузере.</p></noscript>
+
+        <div class="garden-layout">
+            <section aria-label="Комната с растением">
+                <div class="scene">
+                    <div class="scene-title"><span>A LITTLE GREEN LIFE</span><span id="day-label">День 1 / 7</span></div>
+                    <img class="plant-picture" id="plant-picture" src="../../images/plant-healthy.png" alt="Пиксельная комната с растением на столе" width="320" height="200">
+                    <p class="scene-caption" id="plant-status">Растение здорово</p>
+                </div>
+                <p class="scene-description" id="scene-description">Почва умеренно влажная. Листья тянутся к свету.</p>
+                <p class="message" id="game-message" role="status">Твой новый зелёный сосед. Поможем ему расцвести?</p>
+
+                <details class="rules">
+                    <summary>Правила маленькой жизни</summary>
+                    <p>Помоги растению пережить семь дней, включая последнюю ночь. Все показатели начинаются с 60. От 30 до 80 — комфортно. При 0 или 100 любого показателя растение погибает.</p>
+                    <p>Каждый день есть два действия. За действие можно добавить от 1 до 30 воды, тепла или света. За ночь уходит 15 воды, 10 тепла и 20 света.</p>
+                    <p>День заканчивается только по кнопке. Можно пропустить оставшиеся действия, но они не переносятся. Тепло и свет здесь — условные игровые шкалы.</p>
+                </details>
+            </section>
+
+            <section class="care-panel" aria-labelledby="care-title">
+                <h2 id="care-title">Немного заботы</h2>
+                <p class="comfort-hint">Держи показатели от 30 до 80.</p>
+                <div class="stat">
+                    <p><span>Вода</span><span id="water-value">60 / 100</span></p>
+                    <div class="meter"><div class="water-fill" id="water-bar"></div></div>
+                </div>
+                <div class="stat">
+                    <p><span>Тепло</span><span id="warmth-value">60 / 100</span></p>
+                    <div class="meter"><div class="warmth-fill" id="warmth-bar"></div></div>
+                </div>
+                <div class="stat">
+                    <p><span>Свет</span><span id="light-value">60 / 100</span></p>
+                    <div class="meter"><div class="light-fill" id="light-bar"></div></div>
+                </div>
+
+                <label for="care-amount">Сколько добавить?</label>
+                <div class="amount-row">
+                    <input type="number" id="care-amount" min="1" max="30" step="1" value="15" aria-describedby="amount-hint">
+                    <span id="amount-hint">Целое число<br>от 1 до 30</span>
+                </div>
+                <p class="actions-left">Действия сегодня <span id="actions-left">2 / 2</span></p>
+                <div class="care-buttons">
+                    <button class="about-button" id="water-button" type="button">Полить растение</button>
+                    <button class="about-button" id="warmth-button" type="button">Добавить тепла</button>
+                    <button class="about-button" id="light-button" type="button">Включить лампу</button>
+                    <button class="about-button next-day" id="next-day-button" type="button">Завершить день →</button>
+                    <button class="about-button" id="restart-button" type="button">Вырастить заново</button>
+                </div>
+                <p class="night-hint">За ночь: −15 воды,<br>−10 тепла, −20 света.</p>
+            </section>
+        </div>
+
+        <footer class="footer game-footer">
+            <span>M1ght · по одному дню за раз</span>
+            <a href="../crystal-quest/index.html">За кристаллами →</a>
+        </footer>
+    </main>
+</body>
+</html>

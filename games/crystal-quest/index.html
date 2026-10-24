@@ -4,20 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>За кристаллами · M1ght</title>
+    <meta name="description" content="Пиксельная мини-игра: победи трёх слизней, используй щит и зелья, собери пять кристаллов.">
+    <meta name="theme-color" content="#19162c">
     <link rel="icon" href="../../images/avatar.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../../css/style.css">
     <link rel="stylesheet" href="style.css">
+    <script src="../../js/theme.js" defer></script>
     <script src="game.js" defer></script>
 </head>
 <body>
     <main class="quest">
-        <header class="quest-header">
-            <a class="about-button" href="../../index.html">← К визитке</a>
+        <header class="page-header">
+            <a href="../../index.html">← К визитке</a>
             <span>01 / MINI QUEST</span>
+            <button class="theme-button" id="theme-button" type="button" aria-pressed="false">Палитра: ночь</button>
         </header>
 
         <h1>Поход за кристаллами</h1>
         <p class="description">Победи трёх слизней и собери пять кристаллов.</p>
+        <noscript><p class="no-script">Для игры включи JavaScript в браузере.</p></noscript>
 
         <div class="quest-stats">
             <span>Ход <strong id="turn">1</strong></span>
@@ -25,10 +30,12 @@
             <span>Зелья <strong id="potions">2</strong></span>
         </div>
 
-        <div class="arena">
+        <div class="quest-progress" aria-hidden="true"><span>◆</span><span>◆</span><span>◆</span><span>◆</span><span>◆</span></div>
+        <p class="encounter" id="encounter">Опушка · первый противник</p>
+        <div class="arena" id="arena">
             <section class="fighter">
                 <h2>Искатель</h2>
-                <img class="sprite" src="../../images/avatar.svg" alt="Пиксельный робот — искатель кристаллов" width="128" height="128">
+                <img class="sprite" id="hero-sprite" src="../../images/avatar.svg" alt="Пиксельный робот — искатель кристаллов" width="128" height="128">
                 <p>Здоровье: <span id="hero-health">100 / 100</span></p>
                 <div class="health-track"><div class="health-fill" id="hero-bar"></div></div>
             </section>
@@ -59,6 +66,10 @@
             <p>Щит тоже наносит урон, а ответный удар уменьшает до 3. Зелье восстанавливает 30 здоровья, но не защищает от атаки.</p>
             <p>За победу над первым слизнем получишь один кристалл, за остальных — по два. Между боями восстанавливается 20 здоровья. Всего у тебя два зелья на весь поход.</p>
         </details>
+        <footer class="footer game-footer">
+            <span>M1ght · ещё один маленький поход</span>
+            <a href="../plant-care/index.html">Полив растения →</a>
+        </footer>
     </main>
 </body>
 </html>

@@ -14,6 +14,11 @@ const attackButtonEl = document.querySelector("#attack-button");
 const shieldButtonEl = document.querySelector("#shield-button");
 const potionButtonEl = document.querySelector("#potion-button");
 const restartButtonEl = document.querySelector("#restart-button");
+const enemySpriteEl = document.querySelector("#enemy-sprite");
+const heroSpriteEl = document.querySelector("#hero-sprite");
+const encounterEl = document.querySelector("#encounter");
+const arenaEl = document.querySelector("#arena");
+const crystalEls = document.querySelectorAll(".quest-progress span");
 
 const hero = {
    health: 100,
@@ -49,6 +54,44 @@ function renderGame() {
    crystalsEl.textContent = hero.crystals + " / 5";
    potionsEl.textContent = hero.potions;
 
+   // Каждый значок показывает один из собранных кристаллов.
+   for (let i = 0; i < crystalEls.length; i++) {
+      if (i < hero.crystals) {
+         crystalEls[i].classList.add("collected");
+      } else {
+         crystalEls[i].classList.remove("collected");
+      }
+   }
+
+   enemySpriteEl.classList.remove("enemy-two", "enemy-three", "defeated");
+   heroSpriteEl.classList.remove("defeated");
+   arenaEl.classList.remove("is-won", "is-lost");
+   messageEl.classList.remove("error", "success");
+   enemyHintEl.classList.remove("warning");
+
+   if (enemy.number === 1) {
+      encounterEl.textContent = "Опушка · первый противник";
+      enemySpriteEl.alt = "Зелёный пиксельный слизень";
+   } else if (enemy.number === 2) {
+      encounterEl.textContent = "Тёмный лес · второй противник";
+      enemySpriteEl.classList.add("enemy-two");
+      enemySpriteEl.alt = "Синий пиксельный слизень";
+   } else {
+      encounterEl.textContent = "Кристальная пещера · последний противник";
+      enemySpriteEl.classList.add("enemy-three");
+      enemySpriteEl.alt = "Розовый пиксельный слизень";
+   }
+
+   if (hero.health === 0) {
+      heroSpriteEl.classList.add("defeated");
+      arenaEl.classList.add("is-lost");
+      messageEl.classList.add("error");
+   } else if (hero.crystals === 5) {
+      enemySpriteEl.classList.add("defeated");
+      arenaEl.classList.add("is-won");
+      messageEl.classList.add("success");
+   }
+
    // Ширина полоски зависит от оставшегося здоровья в процентах.
    heroBarEl.style.width = hero.health + "%";
    enemyBarEl.style.width = enemy.health / enemy.maxHealth * 100 + "%";
@@ -61,6 +104,7 @@ function renderGame() {
       enemyHintEl.textContent = "Поход завершён. Можно попробовать ещё раз.";
    } else if (getEnemyDamage() === 30) {
       enemyHintEl.textContent = "Осторожно! Слизень готовит сильный удар: 30 урона.";
+      enemyHintEl.classList.add("warning");
    } else {
       enemyHintEl.textContent = "Следующая атака слизня: 16 урона.";
    }

@@ -4,29 +4,34 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Визитка M1ght</title>
+    <meta name="description" content="M1ght — изучаю Frontend и собираю пиксельные проекты. Ссылки и две небольшие игры на JavaScript.">
+    <meta name="theme-color" content="#19162c">
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" href="images/avatar.svg" type="image/svg+xml">
+    <script src="js/theme.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 <body>
-    <main class="card">
+    <main class="home">
+        <section class="card" aria-labelledby="profile-title">
         <div class="card-header">
             <span>M1GHT.EXE</span>
-            <button class="theme-button" id="theme-button" type="button">Палитра: ночь</button>
+            <button class="theme-button" id="theme-button" type="button" aria-pressed="false">Палитра: ночь</button>
         </div>
 
         <div class="avatar">
             <img src="images/avatar.svg" alt="Пиксельный робот — аватар M1ght" width="80" height="80">
         </div>
 
-        <h1>Привет, я M1ght</h1>
+        <h1 id="profile-title">Привет, я M1ght</h1>
         <p class="description">
             Изучаю Frontend <br>
             и создаю интересные проекты
         </p>
+        <noscript><p class="no-script">Палитра, описание и игры работают с JavaScript.</p></noscript>
 
         <div class="about">
-            <button class="about-button" id="about-button" type="button" aria-controls="about-text">Что я изучаю?</button>
+            <button class="about-button" id="about-button" type="button" aria-controls="about-text" aria-expanded="false">Что я изучаю?</button>
             <p class="about-text hidden" id="about-text">
                 Разбираюсь в HTML, CSS и JavaScript.
                 Учусь работать с DOM и делать страницы интерактивными.
@@ -55,14 +60,35 @@
                 </li>
             </ul>
         </nav>
+        <p class="profile-note">HTML · CSS · JavaScript<br>Учусь, пробую, собираю по пикселям.</p>
+        </section>
 
         <section class="arcade" aria-labelledby="arcade-title">
+            <span class="eyebrow">SELECT YOUR ADVENTURE</span>
             <h2 id="arcade-title">Маленькая аркада</h2>
-            <p>Первый поход. Три слизня. Пять кристаллов.</p>
-            <a class="social-button" href="games/crystal-quest/index.html">
-                <span aria-hidden="true">◆</span>
-                <span>Мини-игра: за кристаллами →</span>
+            <p>Два маленьких мира. Выбирай настроение.</p>
+            <a class="game-card" href="games/crystal-quest/index.html">
+                <div class="game-cover quest-cover" aria-hidden="true">
+                    <img src="images/slime.svg" alt="" width="96" height="96">
+                    <span>◆ ◆ ◆</span>
+                </div>
+                <div class="game-info">
+                    <span class="eyebrow">01 / ПОШАГОВЫЙ БОЙ</span>
+                    <h3>Поход за кристаллами</h3>
+                    <p>Три слизня, щит и два зелья. Вернёшься со всеми кристаллами?</p>
+                    <span class="play-link">Начать поход →</span>
+                </div>
             </a>
+            <a class="game-card" href="games/plant-care/index.html">
+                <img class="game-cover" src="images/plant-healthy.png" alt="" width="320" height="200">
+                <div class="game-info">
+                    <span class="eyebrow">02 / УЮТНЫЙ СИМУЛЯТОР</span>
+                    <h3>Полив растения</h3>
+                    <p>Маленький дом и семь дней заботы. Помоги цветку расцвести.</p>
+                    <span class="play-link">Заглянуть в домик →</span>
+                </div>
+            </a>
+            <p class="arcade-note">Без таймера. Играй в своём темпе.</p>
         </section>
     </main>
 

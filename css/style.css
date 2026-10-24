@@ -16,6 +16,13 @@
     --border: #705980;
     --button: #382b49;
     --button-hover: #4a365d;
+    --shadow: #100e1d;
+    --success: #a6d7a0;
+    --warning: #e9bd81;
+    --danger: #efb1b1;
+    --water: #8cbed0;
+    --warmth: #e4a58d;
+    --light: #dec77c;
 }
 
 .theme-dawn {
@@ -33,6 +40,11 @@
 
 * {
     box-sizing: border-box;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
 }
 
 body {
@@ -53,7 +65,7 @@ body {
     line-height: 1.5;
 }
 
-.card-header {
+.card-header, .page-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -61,6 +73,17 @@ body {
     margin-bottom: 24px;
     color: var(--muted);
     font-size: 16px;
+}
+
+.page-header {
+    flex-wrap: wrap;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.page-header a {
+    color: var(--text);
+    text-decoration: none;
 }
 
 .theme-button, .about-button {
@@ -72,12 +95,16 @@ body {
     cursor: pointer;
 }
 
+button, input {
+    border-radius: 0;
+}
+
 .avatar {
     width: 84px;
     height: 84px;
     margin: 0 auto 24px;
     border: 2px solid var(--border);
-    box-shadow: 4px 4px 0 #100e1d;
+    box-shadow: 4px 4px 0 var(--shadow);
 }
 
 .avatar img {
@@ -108,12 +135,26 @@ body {
 
 .card {
     width: 100%;
-    max-width: 460px;
     padding: 32px;
     border: 2px solid var(--border);
     background: var(--card);
-    box-shadow: 6px 6px 0 #100e1d;
+    box-shadow: 6px 6px 0 var(--shadow);
     text-align: center;
+}
+
+.home {
+    display: grid;
+    grid-template-columns: minmax(300px, 380px) minmax(0, 1fr);
+    align-items: center;
+    gap: 36px;
+    width: 100%;
+    max-width: 1000px;
+}
+
+.profile-note {
+    margin: 24px 0 0;
+    color: var(--muted);
+    font-size: 16px;
 }
 
 h1 {
@@ -130,10 +171,13 @@ h1 {
 }
 
 .arcade {
-    margin-top: 28px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
     text-align: left;
+}
+
+.eyebrow {
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 1px;
 }
 
 .arcade h2 {
@@ -148,6 +192,50 @@ h1 {
     color: var(--muted);
     font-size: 18px;
 }
+
+.game-card {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    margin-top: 16px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    text-decoration: none;
+    box-shadow: 4px 4px 0 var(--shadow);
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+
+.game-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 4px 7px 0 var(--shadow);
+}
+
+.game-cover {
+    width: 100%;
+    height: 100%;
+    min-height: 180px;
+    object-fit: cover;
+    object-position: 55% center;
+    image-rendering: pixelated;
+    background: var(--background);
+}
+
+.quest-cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--accent);
+}
+
+.quest-cover img { image-rendering: pixelated; }
+.game-info { padding: 16px; }
+.game-info h3 { margin: 4px 0; font-size: 26px; font-weight: 400; line-height: 1.2; }
+.game-info p { font-size: 17px; }
+.play-link { color: var(--accent); font-size: 18px; }
+.arcade .arcade-note { margin: 20px 0 0; font-size: 16px; }
 
 .social-links {
     margin: 0;
@@ -170,7 +258,7 @@ h1 {
     font: inherit;
     text-align: left;
     text-decoration: none;
-    box-shadow: 3px 3px 0 #100e1d;
+    box-shadow: 3px 3px 0 var(--shadow);
 }
 
 .social-button img {
@@ -182,10 +270,15 @@ h1 {
     transition: background-color .2s, transform .2s, box-shadow .2s;
 }
 
-a.social-button:hover, .theme-button:hover, .about-button:hover {
+a.social-button:hover, .theme-button:hover, .about-button:enabled:hover, a.about-button:hover {
     background: var(--button-hover);
     transform: translateY(-2px);
-    box-shadow: 3px 5px 0 #100e1d;
+    box-shadow: 3px 5px 0 var(--shadow);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: default;
 }
 
 .social-button:focus-visible, .theme-button:focus-visible, .about-button:focus-visible, .footer a:focus-visible {
@@ -198,7 +291,8 @@ a.social-button:hover, .theme-button:hover, .about-button:hover {
     justify-content: space-between;
     gap: 16px;
     width: 100%;
-    max-width: 460px;
+    max-width: 1000px;
+    flex-wrap: wrap;
     color: var(--muted);
     font-size: 16px;
 }
@@ -211,6 +305,26 @@ a.social-button:hover, .theme-button:hover, .about-button:hover {
 .footer a:hover {
     color: var(--accent);
 }
+
+.game-footer {
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.rules {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.rules summary { cursor: pointer; color: var(--text); }
+.message { padding: 14px; border: 1px solid var(--border); background: var(--background); }
+.message.success { border-color: var(--success); }
+.message.error { border-color: var(--danger); }
+.no-script { color: var(--warning); }
 
 @keyframes move-background {
     from {
@@ -232,12 +346,18 @@ a.social-button:hover, .theme-button:hover, .about-button:hover {
         animation: none;
     }
 
-    .social-button, .theme-button, .about-button {
+    .social-button, .theme-button, .about-button, .game-card {
         transition: none;
     }
 }
 
+@media (max-width: 800px) {
+    .home { grid-template-columns: 1fr; max-width: 500px; }
+    .footer { max-width: 500px; }
+}
+
 @media (max-width: 480px) {
+    body { padding: 16px; }
     .card {
         padding: 24px 20px;
     }
@@ -245,4 +365,9 @@ a.social-button:hover, .theme-button:hover, .about-button:hover {
     h1 {
         font-size: 32px;
     }
+
+    .game-card { grid-template-columns: 1fr; }
+    .game-cover { height: auto; min-height: 0; aspect-ratio: 8 / 5; object-fit: contain; }
+    .quest-cover { height: 156px; aspect-ratio: auto; }
+    .page-header { gap: 10px; }
 }

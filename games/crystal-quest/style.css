@@ -1,7 +1,6 @@
 .quest {
     --health: #91c99b;
     --enemy-health: #e6a58d;
-    --shadow: #100e1d;
     width: 100%;
     max-width: 840px;
     padding: 28px;
@@ -10,21 +9,13 @@
     box-shadow: 6px 6px var(--shadow);
 }
 
-.quest-header, .quest-stats {
+.quest-stats {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 12px;
     color: var(--muted);
     font-size: 18px;
-}
-
-.quest-header {
-    margin-bottom: 28px;
-}
-
-.quest-header a {
-    text-decoration: none;
 }
 
 .quest-stats {
@@ -38,6 +29,18 @@
     color: var(--accent);
     font-weight: 400;
 }
+
+.quest-progress {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    padding: 16px 0 0;
+    color: var(--border);
+    font-size: 28px;
+}
+
+.quest-progress .collected { color: var(--light); text-shadow: 0 0 12px var(--light); }
+.encounter { margin: 8px 0 0; text-align: center; color: var(--muted); font-size: 16px; }
 
 .arena {
     display: grid;
@@ -64,6 +67,13 @@
     height: auto;
     image-rendering: pixelated;
 }
+
+.enemy-two { filter: hue-rotate(110deg); }
+.enemy-three { filter: hue-rotate(230deg); }
+.defeated { opacity: .3; }
+.arena.is-won { border-bottom: 2px solid var(--success); }
+.arena.is-lost { border-bottom: 2px solid var(--danger); }
+.enemy-hint.warning { color: var(--warning); }
 
 .fighter p {
     margin: 12px 0 8px;
@@ -130,26 +140,13 @@
 
 .rules {
     margin-top: 24px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
-    color: var(--muted);
-    font-size: 18px;
 }
 
-.rules summary {
-    cursor: pointer;
-    color: var(--text);
-}
-
-.rules summary:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 4px;
-}
+.quest .game-footer { max-width: none; }
 
 @media (max-width: 480px) {
     body { padding: 16px; }
     .quest { padding: 20px 16px; }
-    .quest-header { font-size: 14px; }
     .arena { gap: 8px; }
     .fighter {
         display: grid;
