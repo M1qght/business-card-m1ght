@@ -9,6 +9,7 @@
 </p>
 
 <p align="center">
+  <a href="[games/crystal-quest/index.html](https://m1qght.github.io/business-card-m1ght/)">Играть</a> ·
   <a href="games/crystal-quest/index.html">Поход за кристаллами</a> ·
   <a href="games/plant-care/index.html">Полив растения</a>
 </p>
@@ -67,3 +68,5 @@ fonts/                 — шрифт Tiny5 и его лицензия
 ---
 
 Открой `index.html` в браузере или через **Live Server** в VS Code. Через локальный сервер выбранная палитра сохраняется между всеми страницами.
+
+**GitHubPages**: https://m1qght.github.io/business-card-m1ght/
