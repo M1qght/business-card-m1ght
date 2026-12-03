@@ -5,13 +5,16 @@ let isDawn = false;
 function renderPalette() {
    if (isDawn === true) {
       document.body.classList.add("theme-dawn");
-      themeButtonEl.textContent = "Палитра: рассвет";
+      themeButtonEl.textContent = "Тема: светлая";
       themeButtonEl.setAttribute("aria-pressed", "true");
    } else {
       document.body.classList.remove("theme-dawn");
-      themeButtonEl.textContent = "Палитра: ночь";
+      themeButtonEl.textContent = "Тема: тёмная";
       themeButtonEl.setAttribute("aria-pressed", "false");
    }
+   document.querySelector('meta[name="theme-color"]').setAttribute(
+      "content", isDawn ? "#f6f7f8" : "#181a1d"
+   );
 }
 
 function changePalette() {
@@ -39,7 +42,7 @@ try {
       isDawn = true;
    }
 } catch (error) {
-   // Если хранилище недоступно, начинаем с ночной палитры.
+   // Если хранилище недоступно, начинаем с тёмной темы.
 }
 
 themeButtonEl.addEventListener("click", changePalette);

@@ -6,17 +6,16 @@
 }
 
 :root {
-    --background: #19162c;
-    --gradient-middle: #35254b;
-    --gradient-end: #603750;
-    --card: #272038;
-    --text: #f2edf9;
-    --muted: #beb0cf;
-    --accent: #c5a4eb;
-    --border: #705980;
-    --button: #382b49;
-    --button-hover: #4a365d;
-    --shadow: #100e1d;
+    color-scheme: dark;
+    --background: #181a1d;
+    --card: #222529;
+    --text: #e6e8eb;
+    --muted: #a4a9b0;
+    --accent: #e6e8eb;
+    --border: #484d55;
+    --button: #2b2f34;
+    --button-hover: #373c43;
+    --shadow: #111315;
     --success: #a6d7a0;
     --warning: #e9bd81;
     --danger: #efb1b1;
@@ -26,16 +25,22 @@
 }
 
 .theme-dawn {
-    --background: #352333;
-    --gradient-middle: #694054;
-    --gradient-end: #a16b59;
-    --card: #3e293d;
-    --text: #fff0de;
-    --muted: #ddc2bf;
-    --accent: #f0c29d;
-    --border: #a57a89;
-    --button: #523448;
-    --button-hover: #684254;
+    color-scheme: light;
+    --background: #f6f7f8;
+    --card: #fcfcfd;
+    --text: #25292e;
+    --muted: #59616b;
+    --accent: #25292e;
+    --border: #b7bdc5;
+    --button: #f0f1f3;
+    --button-hover: #e2e5e9;
+    --shadow: #d5d9df;
+    --success: #287739;
+    --warning: #875b14;
+    --danger: #b23838;
+    --water: #28728b;
+    --warmth: #a24f31;
+    --light: #806615;
 }
 
 * {
@@ -56,9 +61,7 @@ body {
     align-items: center;
     justify-content: center;
     gap: 24px;
-    background: linear-gradient(135deg, var(--background), var(--gradient-middle), var(--gradient-end));
-    background-size: 400% 400%;
-    animation: move-background 24s ease-in-out infinite alternate;
+    background: var(--background);
     color: var(--text);
     font-family: "Tiny5", monospace;
     font-size: 22px;
@@ -126,7 +129,7 @@ button, input {
     border: 1px solid var(--border);
     color: var(--muted);
     font-size: 18px;
-    text-align: left;
+    text-align: center;
 }
 
 .hidden {
@@ -326,26 +329,27 @@ button:disabled {
 .message.error { border-color: var(--danger); }
 .no-script { color: var(--warning); }
 
-@keyframes move-background {
-    from {
-        background-position: 0% 50%;
-    }
-
-    to {
-        background-position: 100% 50%;
-    }
-}
-
 .social-button:disabled {
     color: var(--muted);
     opacity: 0.6;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    body {
-        animation: none;
-    }
+.social-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 18px;
+}
 
+.social-pagination[hidden],
+.social-links > li[hidden] {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
     .social-button, .theme-button, .about-button, .game-card {
         transition: none;
     }

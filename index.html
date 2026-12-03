@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Визитка M1ght</title>
     <meta name="description" content="M1ght — изучаю Frontend и собираю пиксельные проекты. Ссылки и две небольшие игры на JavaScript.">
-    <meta name="theme-color" content="#19162c">
+    <meta name="theme-color" content="#181a1d">
     <link rel="stylesheet" href="css/style.css">
-    <link rel="icon" href="images/avatar.svg" type="image/svg+xml">
+    <link rel="icon" href="images/avatar-github-pixel.svg" type="image/svg+xml">
     <script src="js/theme.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
@@ -16,11 +16,11 @@
         <section class="card" aria-labelledby="profile-title">
         <div class="card-header">
             <span>M1GHT.EXE</span>
-            <button class="theme-button" id="theme-button" type="button" aria-pressed="false">Палитра: ночь</button>
+            <button class="theme-button" id="theme-button" type="button" aria-pressed="false">Тема: тёмная</button>
         </div>
 
         <div class="avatar">
-            <img src="images/avatar.svg" alt="Пиксельный робот — аватар M1ght" width="80" height="80">
+            <img src="images/avatar-github-pixel.svg" alt="Пиксельный аватар M1ght — воин с серебристыми волосами" width="80" height="80">
         </div>
 
         <h1 id="profile-title">Привет, я M1ght</h1>
@@ -33,13 +33,13 @@
         <div class="about">
             <button class="about-button" id="about-button" type="button" aria-controls="about-text" aria-expanded="false">Что я изучаю?</button>
             <p class="about-text hidden" id="about-text">
-                Изучаю HTML, CSS, JavaScript, React и Bootstrap.<br>
-                Также пробую Python, Vite, Git и Figma.
+                Изучаю Frontend<br>
+                Стараюсь наверстать и backend, но пока плохо получается... <br>
             </p>
         </div>
 
         <nav aria-label="Мои ссылки">
-            <ul class="social-links">
+            <ul class="social-links" id="social-links">
                 <li>
                     <a class="social-button" href="https://t.me/m1qght">
                         <img src="images/telegram.svg" alt="" width="24" height="24">
@@ -53,14 +53,43 @@
                     </a>
                 </li>
                 <li>
-                    <button class="social-button" type="button" disabled>
+                    <a class="social-button" href="https://www.youtube.com/@m1qght">
                         <img src="images/youtube.svg" alt="" width="24" height="24">
-                        <span>YouTube — скоро</span>
-                    </button>
+                        <span>YouTube</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="social-button" href="https://www.twitch.tv/m1qght/about">
+                        <img src="images/twitch.svg" alt="" width="24" height="24">
+                        <span>Twitch</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="social-button" href="https://www.tiktok.com/@m1qght">
+                        <img src="images/tiktok.svg" alt="" width="24" height="24">
+                        <span>TikTok</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="social-button" href="https://steamcommunity.com/id/m1ghtt/">
+                        <img src="images/steam.svg" alt="" width="24" height="24">
+                        <span>Steam</span>
+                    </a>
                 </li>
             </ul>
+        <div class="social-pagination" id="social-pagination" hidden>
+            <button class="about-button" id="social-prev" type="button"
+                    aria-label="Предыдущая страница соцсетей"
+                    aria-controls="social-links">←</button>
+
+            <span id="social-page" aria-live="polite"></span>
+
+            <button class="about-button" id="social-next" type="button"
+                    aria-label="Следующая страница соцсетей"
+                    aria-controls="social-links">→</button>
+        </div>
         </nav>
-        <p class="profile-note">HTML · CSS · JavaScript<br>Учусь, пробую, собираю по пикселям.</p>
+        <p class="profile-note">Стек:<br>HTML · CSS · JavaScript</p>
         </section>
 
         <section class="arcade" aria-labelledby="arcade-title">
@@ -90,7 +119,7 @@
     </main>
 
     <footer class="footer">
-        <span>© M1ght · сделано по пикселям</span>
+        <span>© M1ght </span>
         <a href="https://github.com/M1qght/business-card-m1ght">Код ↗</a>
     </footer>
 </body>
